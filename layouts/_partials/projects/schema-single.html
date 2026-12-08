@@ -2,10 +2,15 @@
        the site, see func/GetSchemaArticle.html, whose properties all belong
        to CreativeWork. Its images are the featured one and those of the page,
        see func/GetSchemaImages.html. Its date is when the project was made,
-       its datas (client, agency, director…) its creditText, see
-       func/GetSchemaDatas.html, its types are its genre, its tags its
-       keywords. Each of those taxonomies ships as its own module, and is only
-       read when the site declares it. */ -}}
+       its types are its genre, its tags its keywords. Each of those
+       taxonomies ships as its own module, and is only read when the site
+       declares it.
+
+       Its datas are free rows (a place, a surface, a budget, a client…) that
+       name no schema.org property of their own, and a CreativeWork has no
+       additionalProperty: they go, as one "title: text" line, into text, the
+       textual content of the work, see func/GetSchemaDatas.html. Not into
+       creditText, which says whom to credit for the work. */ -}}
 {{- $work := partial "func/GetSchemaArticle.html" (dict "page" . "type" "CreativeWork") -}}
 {{- $work = merge $work (dict "@id" (printf "%s#creativework" .Permalink)) -}}
 {{- with partial "func/GetSchemaImages.html" (dict "page" . "images" .Params.images) -}}
@@ -15,7 +20,7 @@
   {{- $work = merge $work (dict "dateCreated" .) -}}
 {{- end -}}
 {{- with partial "func/GetSchemaDatas.html" (dict "datas" .Params.datas "format" "text") -}}
-  {{- $work = merge $work (dict "creditText" .) -}}
+  {{- $work = merge $work (dict "text" .) -}}
 {{- end -}}
 {{- with partial "func/GetSchemaTerms.html" (dict "page" . "taxonomy" "projects_types") -}}
   {{- $work = merge $work (dict "genre" .) -}}
